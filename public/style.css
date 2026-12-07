@@ -28,3 +28,22 @@ img {
   height: 320px;
   object-fit: cover;
 }
+
+form {
+  display: grid;
+  gap: 12px;
+  max-width: 420px;
+}
+
+input[type="text"], input[type="url"], button {
+  font: inherit;
+  padding: 10px;
+  border: 1px solid #cad8c6;
+  border-radius: 6px;
+}
+
+button {
+  background: #28613d;
+  color: white;
+  cursor: pointer;
+}
