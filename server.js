@@ -5,6 +5,8 @@ const mongoose = require('mongoose')
 const morgan = require('morgan')
 const app = express()
 
+const Fruit = require('./models/fruit')
+
 // mongoose/mongodb connection
 mongoose.connect(process.env.MONGODB_URI)
 
@@ -17,8 +19,6 @@ app.use(morgan('dev'))
 app.use(express.urlencoded({ extended: false }))
 app.use(express.static('public'))
 
-const fruits = []
-
 app.get('/', (req, res) => {
     res.render('home.ejs')
 })
@@ -27,7 +27,7 @@ app.get('/nabila/new', (req, res) => {
     res.render('fruits/new.ejs')
 })
 
-app.post('/fruits', (req, res) => {
+app.post('/fruits', async (req, res) => {
     
     if (req.body.isReadyToEat === 'on') {
         req.body.isReadyToEat = true
@@ -35,14 +35,27 @@ app.post('/fruits', (req, res) => {
         req.body.isReadyToEat = false
     }
     
-    fruits.push(req.body)
-    console.log(fruits)
+    const createdFruit = await Fruit.create(req.body)
+    console.log(createdFruit)
     res.redirect('/fruits')
 })
 
-app.get('/fruits', (req, res) => {
+app.get('/fruits', async (req, res) => {
+
+    const allFruits = await Fruit.find({})
+    console.log(allFruits)
+
     res.render('fruits/index.ejs', {
-        fruits: fruits
+        fruits: allFruits
+    })
+})
+
+app.get('/fruits/:fruitId', async (req, res) => {
+    const foundFruit = await Fruit.findById(req.params.fruitId)
+    console.log('req.params: ', req.params.fruitId)
+    console.log('foundFruit: ', foundFruit)
+    res.render('fruits/show.ejs', {
+        fruit: foundFruit
     })
 })
 
