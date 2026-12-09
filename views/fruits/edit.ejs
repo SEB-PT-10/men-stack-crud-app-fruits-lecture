@@ -9,7 +9,7 @@
 <body>
     <%- include('../partials/nav.ejs') %>
     <h1>Edit a Fruit</h1>
-    <form action="/fruits" method="POST">
+    <form action="/fruits/<%= fruit._id %>?_method=PUT" method="POST">
 
         <label for="name">Fruit name:</label>
         <input type="text" name="name" id="name" value="<%= fruit.name %>">
