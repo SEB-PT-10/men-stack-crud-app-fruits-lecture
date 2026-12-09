@@ -3,6 +3,7 @@ const dotenv = require('dotenv')
 dotenv.config()
 const mongoose = require('mongoose')
 const morgan = require('morgan')
+const methodOverride = require('method-override')
 const app = express()
 
 const Fruit = require('./models/fruit')
@@ -18,6 +19,7 @@ app.use(morgan('dev'))
 // can interperet our form data
 app.use(express.urlencoded({ extended: false }))
 app.use(express.static('public'))
+app.use(methodOverride('_method'))
 
 app.get('/', (req, res) => {
     res.render('home.ejs')
@@ -57,6 +59,12 @@ app.get('/fruits/:fruitId', async (req, res) => {
     res.render('fruits/show.ejs', {
         fruit: foundFruit
     })
+})
+
+app.delete('/fruits/:fruitId', async (req, res) => {
+    const fruitId = req.params.fruitId
+    await Fruit.findByIdAndDelete(fruitId)
+    res.redirect('/fruits')
 })
 
 app.listen(3000, () => {

@@ -17,5 +17,9 @@
     <% } else { %>
         <p>The fruit is not ripe yet. 🫠</p>
     <% } %>
+
+    <form action="/fruits/<%= fruit._id %>?_method=DELETE" method="POST">
+        <button class="delete-button" type="submit">DELETE</button>
+    </form>
 </body>
 </html>
