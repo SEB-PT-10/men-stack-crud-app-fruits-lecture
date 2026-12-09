@@ -18,6 +18,9 @@
         <p>The fruit is not ripe yet. 🫠</p>
     <% } %>
 
+    <a href="/fruits/<%= fruit._id %>/edit">Edit Fruit</a>
+        <br>
+        <br>
     <form action="/fruits/<%= fruit._id %>?_method=DELETE" method="POST">
         <button class="delete-button" type="submit">DELETE</button>
     </form>
